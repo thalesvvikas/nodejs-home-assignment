@@ -9,6 +9,9 @@ const Task = sequelize.define('Task', {
     type: DataTypes.ENUM('pending', 'in-progress', 'done'),
     defaultValue: 'pending',
   },
+  deletedAt: { type: DataTypes.DATE, allowNull: true },
+}, {
+  paranoid: false, // We will handle soft deletes manually
 });
 
 Task.belongsTo(User, { foreignKey: 'userId', onDelete: 'CASCADE' });

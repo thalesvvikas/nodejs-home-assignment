@@ -7,7 +7,9 @@ exports.register = async (req, res, next) => {
     if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
     const { username, password } = req.body;
     const user = await authService.register(username, password);
-    res.status(201).json({ message: 'User created', user });
+    const safeUser = user.get ? user.get({ plain: true }) : { ...user };
+    delete safeUser.password;
+    res.status(201).json({ message: 'User created', user: safeUser });
   } catch (err) { next(err); }
 };
 
